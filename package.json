@@ -1,0 +1,50 @@
+{
+  "name": "pivotloom",
+  "version": "0.1.0",
+  "description": "Fast client-side pivot table for React. Drag-and-drop row and column hierarchies over 100k+ records, no backend, no runtime dependencies, fully themeable.",
+  "keywords": ["react", "pivot", "pivot-table", "pivot-grid", "crosstab", "datagrid", "virtualized", "headless", "drag-and-drop"],
+  "author": "code_radds",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "files": ["dist"],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/react/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core.js",
+      "require": "./dist/core.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "scripts": {
+    "dev": "vite demo",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/finish-build.mjs",
+    "build:demo": "vite build demo",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "bench": "node bench/run.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

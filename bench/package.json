@@ -1,0 +1,13 @@
+{
+  "name": "pivotloom-bench",
+  "private": true,
+  "type": "module",
+  "description": "Compares ways to pivot in the browser. Build pivotloom first, then: npm install && npm start",
+  "scripts": { "start": "node --expose-gc --max-old-space-size=8000 run.mjs" },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
+    "@tanstack/table-core": "^9.3.1",
+    "apache-arrow": "^17.0.0",
+    "arquero": "^8.0.3"
+  }
+}

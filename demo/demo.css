@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+.page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  color: #17232b;
+  background: #e6ecef;
+}
+.page[data-dark] {
+  color: #e4ebef;
+  background: #0a0f12;
+  color-scheme: dark;
+}
+.page header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  padding: 12px 16px;
+}
+.page h1 {
+  margin: 0 12px 0 0;
+  font-size: 17px;
+}
+.page main {
+  min-height: 0;
+  padding: 0 16px;
+}
+.page footer {
+  padding: 10px 16px;
+}
+.choice {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.choice select {
+  padding: 4px 6px;
+  font: inherit;
+}
+
+/* Custom cells */
+.share-bar {
+  position: absolute;
+  inset: 3px auto 3px 0;
+  background: color-mix(in srgb, var(--pl-values) 28%, transparent);
+}
+.share-text {
+  position: relative;
+}
+
+/* A theme can go beyond tokens: these are plain class names. */
+.theme-ledger .pl-row:nth-child(even):not(:hover) {
+  background: #f6f8ef;
+}
+
+/* Own layout */
+.own-layout {
+  height: 100%;
+}
+.own-layout .pl-scope {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 12px;
+  height: 100%;
+}
+.own-layout aside,
+.own-layout section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--pl-background);
+  border: 1px solid var(--pl-border);
+  border-radius: var(--pl-radius);
+}
+.own-middle {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 170px minmax(0, 1fr);
+  min-height: 0;
+}
