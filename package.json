@@ -2,12 +2,41 @@
   "name": "pivotloom",
   "version": "0.1.0",
   "description": "Fast client-side pivot table for React. Drag-and-drop row and column hierarchies over 100k+ records, no backend, no runtime dependencies, fully themeable.",
-  "keywords": ["react", "pivot", "pivot-table", "pivot-grid", "crosstab", "datagrid", "virtualized", "headless", "drag-and-drop"],
+  "keywords": [
+    "react",
+    "pivot",
+    "pivot-table",
+    "pivot-grid",
+    "crosstab",
+    "datagrid",
+    "virtualized",
+    "headless",
+    "drag-and-drop",
+    "pivot-table-react",
+    "olap",
+    "aggregation",
+    "client-side",
+    "typescript"
+  ],
   "author": "code_radds",
   "license": "MIT",
+  "homepage": "https://hyper-pivot-docs.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/radhika0910/pivotloom.git"
+  },
+  "bugs": {
+    "url": "https://github.com/radhika0910/pivotloom/issues"
+  },
   "type": "module",
-  "sideEffects": ["**/*.css"],
-  "files": ["dist"],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/react/index.d.ts",
@@ -31,7 +60,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "bench": "node bench/run.mjs",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "prepack": "node scripts/npm-readme.mjs swap",
+    "postpack": "node scripts/npm-readme.mjs restore"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",

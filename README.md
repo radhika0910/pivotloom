@@ -1,12 +1,51 @@
+<div align="center">
+
 # pivotloom
 
-A pivot table for React that does all its work in the browser.
+**A fast pivot table for React. It runs entirely in the browser: no backend, no MUI, no runtime dependencies.**
+
+[![npm](https://img.shields.io/npm/v/pivotloom?color=7C3AED)](https://www.npmjs.com/package/pivotloom)
+[![types](https://img.shields.io/badge/types-TypeScript-3178C6)](https://www.typescriptlang.org)
+[![license](https://img.shields.io/npm/l/pivotloom?color=06B6D4)](LICENSE)
+[![React](https://img.shields.io/badge/react-18%20%7C%2019-61DAFB)](https://react.dev)
+
+[Docs and live demo](https://hyper-pivot-docs.vercel.app) · [npm](https://www.npmjs.com/package/pivotloom) · [Design notes](docs/APPROACHES.md) · [Report a bug](https://github.com/radhika0910/pivotloom/issues)
+
+</div>
+
+---
+
+## Why pivotloom
 
 - **No backend.** Give it an array of records. Grouping, filtering, sorting and totals happen on the client.
 - **Fast.** 100,000 records in five row levels and five column levels, with a change on screen in about 60 ms on a recent laptop.
 - **Drag and drop** between Rows, Columns, Values and Filters, with mouse, touch or keyboard.
 - **Yours to style.** Change tokens, add class names, replace parts, or use only the hook and write your own markup.
 - **Small.** 19 kB gzipped, no dependencies apart from React 18 or 19.
+- **Typed.** Written in TypeScript. ESM and CommonJS builds.
+- **Engine on its own.** `pivotloom/core` runs without React, in Node or in a worker.
+
+## pivotloom or hyper-pivot?
+
+This author publishes two pivot table packages. They solve different problems, and both stay available.
+
+| | **pivotloom** | **hyper-pivot** |
+| --- | --- | --- |
+| Where the work happens | In the browser | Browser, or on your server through `dataSource` |
+| Best for | Up to a few million records that you can load on the client | Data that is too big or too private to send to the browser |
+| 100,000 records, 5 × 5 levels | First result in ~33 ms, later changes in 4–10 ms, about 240 cells in the DOM | First result in ~614 ms, runs again in full on every change, every cell in the DOM |
+| Dependencies | React only | React, MUI and Emotion |
+| Styling | CSS variables, class names, slots, or a headless hook | MUI theme, `colors`, `sx` |
+| Large tables | Windowed scrolling, no pages | Pagination |
+| Export | CSV | CSV and Excel |
+| Without React | Yes, `pivotloom/core` | No |
+| Status | Recommended for new projects | Stable, still available |
+
+**Use pivotloom when** the records can be loaded in the browser, you want the table to feel instant, you do not use MUI, or you need to match your own design system.
+
+**Use hyper-pivot when** the aggregation has to stay on the server (very large or restricted data) and you already run an MUI app, or you need Excel export or pagination as they are today.
+
+Moving from one to the other is covered in [Coming from hyper-pivot](#coming-from-hyper-pivot).
 
 ## Install
 
@@ -213,7 +252,7 @@ result.getValue(result.rows.find(['Asia']), 0, 0); // 11200
 
 ## Coming from hyper-pivot
 
-pivotloom replaces `hyper-pivot`. MUI and Emotion are no longer needed.
+pivotloom is the successor to [`hyper-pivot`](https://www.npmjs.com/package/hyper-pivot). MUI and Emotion are no longer needed. If your data must stay on a server, see [which package to use](#pivotloom-or-hyper-pivot).
 
 | hyper-pivot | pivotloom |
 | --- | --- |
@@ -227,16 +266,38 @@ pivotloom replaces `hyper-pivot`. MUI and Emotion are no longer needed.
 
 Totals can differ if you had pagination on: `hyper-pivot` added up only the records of the current page.
 
+## Repository layout
+
+```
+src/core/      The engine: grouping, totals, filters, sorting. No React.
+src/react/     PivotGrid, the parts it is made of, and the usePivot hook.
+src/styles.css The one stylesheet, built on --pl-* variables.
+demo/          The demo app, with up to a million records.
+bench/         The benchmark against other engines.
+test/          Engine and config tests.
+docs/          Design notes and comparisons.
+```
+
 ## Development
 
 ```bash
 npm install
-npm run dev    # demo with up to a million records
-npm test
-npm run build
+npm run dev        # demo with up to a million records
+npm test           # unit tests
+npm run typecheck
+npm run build      # writes dist/
+npm run bench      # needs: cd bench && npm install
 ```
 
 [docs/APPROACHES.md](docs/APPROACHES.md) explains the design and compares it with the alternatives.
+
+## Releasing
+
+`npm publish` runs the type check, the tests and the build first. The package page on npm shows [README.npm.md](README.npm.md), not this file. A script swaps it in while packing and puts this one back afterwards.
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `npm test` and `npm run typecheck` first, and add a test for any change to the engine.
 
 ## Limits
 
